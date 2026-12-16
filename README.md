@@ -1,2 +1,2 @@
 # nuclear-game
-tba
+### For documents: [Here](docs/index.md)
