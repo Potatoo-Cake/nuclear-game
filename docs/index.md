@@ -1,3 +1,29 @@
-# Docs Index
-Main page for docs
-### [Gameplay](gameplay.md)
+# Docs Index  
+
+Main page for docs  
+
+## Game docs
+
+### [Gameplay](gameplay.md)  
+
+---
+
+Documents most of the gameplay mechanics  
+
+### [Buildings](buildings.md)  
+
+---
+
+Documents most of the buildables  
+
+### [Interface](interface.md)
+
+---  
+
+Documents about UI and controls
+
+## Dev docs  
+
+### [Milestones/Goals](dev/milestones.md)  
+
+Goals for this project, pretty hard to work on anything without a clear goal now  
