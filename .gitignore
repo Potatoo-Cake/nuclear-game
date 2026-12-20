@@ -1,0 +1,5 @@
+# python venv folder
+.venv/
+
+# where i store my bot token
+token.txt
