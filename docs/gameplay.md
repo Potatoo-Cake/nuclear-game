@@ -17,6 +17,18 @@ note: the match does not care if someone is offline or absent, they still gain a
 
 ---
 
+possibly (extremely slow) rts mechanic instead of turn based?  
+missiles with 3 speed and 5 as default distance between nations takes 2 turns till impact, but it does not wait at 1 dist, only dist 5,2,0 is available for intercepts  
+
+this would also need a better interface system to show how things move or act, possibly in real time  
+
+pros:  
+fancy!  
+cons:  
+extremely complicated to implement, possibly need to rebalance existing mechanics  
+
+---
+
 actions:  
 every player can spend ap to perform certain actions like building, attacking, defending, etc  
 all actions throughout the day is then played simultaneously at the end of the day  
@@ -86,6 +98,7 @@ the missile is guaranteed to be detected that day
 interception:  
 2 ways of intercepting incoming threats, interceptor(SAM) and point defense(AAA)  
 SAMs target threats way beyond what AAA can reach, their range is depending on what interceptor used, however, costs interceptors and ap to defend  
+(automated SAMs are also available)  
 AAA can only act on the same turn the threats impact, pretty much as the last line of defense, but they don't cost ap to defend  
 
 same as detection, missiles/threats also have a intercept modifier(IM)(find this a better name, ideally something like xxx efficiency so i can name it "?E")  
@@ -122,12 +135,51 @@ AAA triggers on the impact turn, in a nutshell, only at 0 distance to impact, al
 IC is the intercept chance
 
 first the list of imcoming missiles are sorted in a weighted random, weighted by their speed stat, then each one runs this formula: (choose one formula to use)  
-formula 1: `IC = DR * IM * (IETotal / remaining incoming missile)`  
-formula 2: `IC = DR * IM * (IETotal / total incoming missile)`  
+formula 1:  
+`IC = DR * IM * (IETotal / remaining incoming missile)`  
+formula 2:  
+`IC = DR * IM * (IETotal / total incoming missile)`  
+formula 3:  
+`IC1 = DR * IM1 * IETotal`  
+`IC2 = DR * (IM1 * IM2) * IETotal`  
+`IC3 = DR * (IM1 * IM2 * IM3) * IETotal`  
+...
 IETotal is the total of every available AAAs' IE combined  
 
-Example: (DR = 120%, IM = 70%, IETotal = 360%, missiles = 6)  
+Example(formula 1): (DR = 120%, IM = 70%, IETotal = 360%, missiles = 6)  
 ```
 1.2 * 0.7 * (3.6 / 6) = 0.504
 ```
 50.4% to intercept each missile  
+
+Example(formula 2): (DR = 120%, IM = 70%, IETotal = 360%, missiles = 6)  
+```
+1.2 * 0.7 * (3.6 / 6) = 0.504
+1.2 * 0.7 * (3.6 / 5) = 0.6048
+1.2 * 0.7 * (3.6 / 4) = 0.756
+1.2 * 0.7 * (3.6 / 3) = 1.008
+1.2 * 0.7 * (3.6 / 2) = 1.512
+1.2 * 0.7 * (3.6 / 1) = 3.024
+```
+missile1 is 50.4% to intercept  
+missile2 is 60.48% to intercept  
+missile3 is 75.6% to intercept  
+missile4 is 100.8% to intercept  
+missile5 is 151.5% to intercept  
+missile6 is 302.4% to intercept  
+
+Example(formula 3): (DR = 120%, IM = 70%, IETotal = 360%, missiles = 6)  
+```
+1.2 * (0.7) * 3.6 = 3.024
+1.2 * (0.7 * 0.7) * 3.6 = 2.1168
+1.2 * (0.7 * 0.7 * 0.7) * 3.6 = 1.48176
+1.2 * (0.7 ^ 4) * 3.6 = 1.037232
+1.2 * (0.7 ^ 5) * 3.6 = 0.7260624
+1.2 * (0.7 ^ 6) * 3.6 = 0.50824368
+```
+missile1 is 302.4% to intercept  
+missile2 is 211.68% to intercept  
+missile3 is 148.18% to intercept  
+missile4 is 103.72% to intercept  
+missile5 is 72.61% to intercept  
+missile6 is 50.82% to intercept  

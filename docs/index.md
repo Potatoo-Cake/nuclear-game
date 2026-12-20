@@ -24,6 +24,10 @@ Documents about UI and controls
 
 ## Dev docs  
 
+### [Technical details](dev/technical.md)  
+
+some notes or drafts about non-user stuffs  
+
 ### [Milestones/Goals](dev/milestones.md)  
 
 Goals for this project, pretty hard to work on anything without a clear goal now  
