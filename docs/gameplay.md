@@ -143,7 +143,7 @@ formula 3:
 `IC1 = DR * IM1 * IETotal`  
 `IC2 = DR * (IM1 * IM2) * IETotal`  
 `IC3 = DR * (IM1 * IM2 * IM3) * IETotal`  
-...
+...  
 IETotal is the total of every available AAAs' IE combined  
 
 Example(formula 1): (DR = 120%, IM = 70%, IETotal = 360%, missiles = 6)  
